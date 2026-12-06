@@ -35,7 +35,6 @@ export default function Header() {
 
   const navLinks = [
     { label: t.navServices, dropdown: 'services' },
-    { label: t.requestAccess, path: '/contact?topic=access' },
     { label: t.navDocs, path: '/docs' },
     { label: t.navAbout, path: '/about' },
     { label: t.navContact, path: '/contact' },
@@ -163,7 +162,7 @@ export default function Header() {
             {langButton}
 
             <a
-              href="https://app.technohealth.ca/"
+              href="http://app.technohealth.ca/"
               className="g-btn-secondary ml-1 no-underline"
             >
               {t.signIn}
@@ -233,7 +232,7 @@ export default function Header() {
               )
             )}
             <a
-              href="https://app.technohealth.ca/"
+              href="http://app.technohealth.ca/"
               className="g-btn-secondary w-full mt-2 no-underline"
             >
               {t.signIn}
