@@ -162,7 +162,7 @@ export const organizationJsonLd = {
   '@type': 'Organization',
   name: 'TechnoHealth',
   url: SITE_URL,
-  logo: `${SITE_URL}/Images/Icon.png`,
+  logo: `${SITE_URL}/Images/technohealth-logo.png`,
   description: DEFAULT_DESCRIPTION,
   address: {
     '@type': 'PostalAddress',

@@ -67,7 +67,11 @@ export default function Header() {
             className="inline-flex items-center hover:opacity-90 transition-opacity no-underline"
             aria-label="TechnoHealth home"
           >
-            <img src="/Images/Icon3.png" alt="TechnoHealth" className="h-9 w-auto" />
+            <img
+              src="/Images/technohealth-logo.png"
+              alt="TechnoHealth"
+              className="h-8 w-auto flex-shrink-0 sm:h-9"
+            />
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">

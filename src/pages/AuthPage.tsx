@@ -122,7 +122,7 @@ export default function AuthPage() {
         <div className="flex flex-col justify-center">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 cursor-pointer hover:opacity-80 transition-opacity mb-8">
-            <img src="/Images/Icon4.png" alt="TechnoHealth" className="h-10 w-auto" />
+            <img src="/Images/technohealth-logo.png" alt="TechnoHealth" className="h-10 w-auto" />
           </Link>
 
           {/* Form Content */}
