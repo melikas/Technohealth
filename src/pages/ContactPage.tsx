@@ -2,7 +2,7 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { MapPin, Send, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { submitLead } from '../lib/submitLead';
 
 const SUBJECT_LABEL: Record<string, string> = {
@@ -11,14 +11,17 @@ const SUBJECT_LABEL: Record<string, string> = {
   technical: 'Technical Support',
   compliance: 'Compliance & Legal',
   partnership: 'Partnership',
+  access: 'Platform Access Request',
 };
 
 export default function ContactPage() {
+  const [searchParams] = useSearchParams();
+  const isAccessRequest = searchParams.get('topic') === 'access';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
-    subject: 'general',
+    subject: isAccessRequest ? 'access' : 'general',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -74,10 +77,12 @@ export default function ContactPage() {
       <section className="pt-28 pb-10 md:pt-32 md:pb-12 px-4" style={{ backgroundColor: 'var(--color-surface-alt)' }}>
         <div className="max-w-3xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#111] mb-3">
-            Contact us
+            {isAccessRequest ? 'Request platform access' : 'Contact us'}
           </h1>
           <p className="text-[16px] text-[#666] max-w-md mx-auto">
-            Ask a question and we will get back to you soon.
+            {isAccessRequest
+              ? 'Access to the TechnoHealth platform is currently limited. Tell us a little about your needs and our team will be in touch.'
+              : 'Ask a question and we will get back to you soon.'}
           </p>
         </div>
       </section>
@@ -95,7 +100,9 @@ export default function ContactPage() {
           </div>
 
           <div className="rounded-xl border border-[#e6e6e6] shadow-[0_2px_12px_rgba(0,0,0,0.06)] p-6 md:p-8 bg-white">
-            <h2 className="text-xl font-semibold text-[#111] mb-6">Send a message</h2>
+            <h2 className="text-xl font-semibold text-[#111] mb-6">
+              {isAccessRequest ? 'Request access' : 'Send a message'}
+            </h2>
 
             {submitted ? (
               <div className="text-center py-10">
@@ -118,7 +125,7 @@ export default function ContactPage() {
                       name: '',
                       email: '',
                       company: '',
-                      subject: 'general',
+                      subject: isAccessRequest ? 'access' : 'general',
                       message: '',
                     });
                   }}
@@ -186,6 +193,7 @@ export default function ContactPage() {
                     <option value="technical">Technical support</option>
                     <option value="compliance">Compliance & legal</option>
                     <option value="partnership">Partnership</option>
+                    <option value="access">Platform access request</option>
                   </select>
                 </div>
 

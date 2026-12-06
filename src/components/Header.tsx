@@ -8,6 +8,7 @@ import { getSiteCopy } from '../config/siteCopy';
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [showServicesMenu, setShowServicesMenu] = useState(false);
+  const [showPlatformMenu, setShowPlatformMenu] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { language, toggleLanguage } = useLanguage();
@@ -22,6 +23,7 @@ export default function Header() {
   useEffect(() => {
     setMobileOpen(false);
     setShowServicesMenu(false);
+    setShowPlatformMenu(false);
   }, [location.pathname]);
 
   const isActive = (path: string) => location.pathname === path;
@@ -34,7 +36,8 @@ export default function Header() {
   ];
 
   const navLinks = [
-    { label: t.navServices, hasDropdown: true },
+    { label: t.navServices, dropdown: 'services' },
+    { label: t.navPlatform, dropdown: 'platform' },
     { label: t.navDocs, path: '/docs' },
     { label: t.navAbout, path: '/about' },
     { label: t.navContact, path: '/contact' },
@@ -77,27 +80,47 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => (
               <div key={link.label} className="relative">
-                {link.hasDropdown ? (
+                {link.dropdown ? (
                   <div
-                    onMouseEnter={() => setShowServicesMenu(true)}
-                    onMouseLeave={() => setShowServicesMenu(false)}
+                    onMouseEnter={() =>
+                      link.dropdown === 'services'
+                        ? setShowServicesMenu(true)
+                        : setShowPlatformMenu(true)
+                    }
+                    onMouseLeave={() =>
+                      link.dropdown === 'services'
+                        ? setShowServicesMenu(false)
+                        : setShowPlatformMenu(false)
+                    }
                   >
                     <button
                       type="button"
                       className="g-btn-text flex items-center gap-1"
                       style={{
-                        color: showServicesMenu ? 'var(--color-text)' : 'var(--color-text-secondary)',
-                        backgroundColor: showServicesMenu ? 'var(--color-surface-chip)' : undefined,
+                        color:
+                          (link.dropdown === 'services' ? showServicesMenu : showPlatformMenu)
+                            ? 'var(--color-text)'
+                            : 'var(--color-text-secondary)',
+                        backgroundColor:
+                          (link.dropdown === 'services' ? showServicesMenu : showPlatformMenu)
+                            ? 'var(--color-surface-chip)'
+                            : undefined,
                       }}
+                      aria-expanded={link.dropdown === 'services' ? showServicesMenu : showPlatformMenu}
+                      aria-haspopup="true"
                     >
                       {link.label}
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform ${showServicesMenu ? 'rotate-180' : ''}`}
+                        className={`w-4 h-4 transition-transform ${
+                          (link.dropdown === 'services' ? showServicesMenu : showPlatformMenu)
+                            ? 'rotate-180'
+                            : ''
+                        }`}
                         strokeWidth={1.75}
                       />
                     </button>
 
-                    {showServicesMenu && (
+                    {(link.dropdown === 'services' ? showServicesMenu : showPlatformMenu) && (
                       <div
                         className="absolute top-full left-0 mt-1 py-2 w-52 rounded-lg border shadow-gelevated"
                         style={{
@@ -105,30 +128,64 @@ export default function Header() {
                           borderColor: 'var(--color-border)',
                         }}
                       >
-                        {serviceItems.map((item) => (
-                          <Link
-                            key={item.label}
-                            to={item.path}
-                            onClick={() => setShowServicesMenu(false)}
-                            className="block px-4 py-2.5 text-sm no-underline transition-colors"
-                            style={{
-                              color: isActive(item.path) ? 'var(--color-primary)' : 'var(--color-text)',
-                              backgroundColor: isActive(item.path)
-                                ? 'var(--color-surface-chip)'
-                                : undefined,
-                            }}
-                            onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = 'var(--color-surface-chip)';
-                            }}
-                            onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = isActive(item.path)
-                                ? 'var(--color-surface-chip)'
-                                : 'transparent';
-                            }}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
+                        {link.dropdown === 'services'
+                          ? serviceItems.map((item) => (
+                              <Link
+                                key={item.label}
+                                to={item.path}
+                                onClick={() => setShowServicesMenu(false)}
+                                className="block px-4 py-2.5 text-sm no-underline transition-colors"
+                                style={{
+                                  color: isActive(item.path)
+                                    ? 'var(--color-primary)'
+                                    : 'var(--color-text)',
+                                  backgroundColor: isActive(item.path)
+                                    ? 'var(--color-surface-chip)'
+                                    : undefined,
+                                }}
+                                onMouseEnter={(e) => {
+                                  e.currentTarget.style.backgroundColor = 'var(--color-surface-chip)';
+                                }}
+                                onMouseLeave={(e) => {
+                                  e.currentTarget.style.backgroundColor = isActive(item.path)
+                                    ? 'var(--color-surface-chip)'
+                                    : 'transparent';
+                                }}
+                              >
+                                {item.label}
+                              </Link>
+                            ))
+                          : (
+                              <>
+                                <a
+                                  href="https://app.technohealth.ca/"
+                                  className="block px-4 py-2.5 text-sm no-underline transition-colors"
+                                  style={{ color: 'var(--color-text)' }}
+                                  onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'var(--color-surface-chip)';
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                  }}
+                                >
+                                  {t.platformSignIn}
+                                </a>
+                                <Link
+                                  to="/contact?topic=access"
+                                  onClick={() => setShowPlatformMenu(false)}
+                                  className="block px-4 py-2.5 text-sm no-underline transition-colors"
+                                  style={{ color: 'var(--color-text)' }}
+                                  onMouseEnter={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'var(--color-surface-chip)';
+                                  }}
+                                  onMouseLeave={(e) => {
+                                    e.currentTarget.style.backgroundColor = 'transparent';
+                                  }}
+                                >
+                                  {t.platformRequestAccess}
+                                </Link>
+                              </>
+                            )}
                       </div>
                     )}
                   </div>
@@ -186,29 +243,48 @@ export default function Header() {
             style={{ borderColor: 'var(--color-border)', backgroundColor: 'var(--color-surface)' }}
           >
             {navLinks.map((link) =>
-              link.hasDropdown ? (
+              link.dropdown ? (
                 <div key={link.label}>
                   <p
                     className="px-3 py-2 text-xs font-medium uppercase tracking-wide"
                     style={{ color: 'var(--color-text-tertiary)' }}
                   >
-                    {t.navServices}
+                    {link.label}
                   </p>
-                  {serviceItems.map((item) => (
-                    <Link
-                      key={item.label}
-                      to={item.path}
-                      className="block px-3 py-2.5 text-sm rounded-lg no-underline"
-                      style={{ color: 'var(--color-text)' }}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                  {link.dropdown === 'services' ? (
+                    serviceItems.map((item) => (
+                      <Link
+                        key={item.label}
+                        to={item.path}
+                        className="block px-3 py-2.5 text-sm rounded-lg no-underline"
+                        style={{ color: 'var(--color-text)' }}
+                      >
+                        {item.label}
+                      </Link>
+                    ))
+                  ) : (
+                    <>
+                      <a
+                        href="https://app.technohealth.ca/"
+                        className="block px-3 py-2.5 text-sm rounded-lg no-underline"
+                        style={{ color: 'var(--color-text)' }}
+                      >
+                        {t.platformSignIn}
+                      </a>
+                      <Link
+                        to="/contact?topic=access"
+                        className="block px-3 py-2.5 text-sm rounded-lg no-underline"
+                        style={{ color: 'var(--color-text)' }}
+                      >
+                        {t.platformRequestAccess}
+                      </Link>
+                    </>
+                  )}
                 </div>
               ) : (
                 <Link
                   key={link.label}
-                  to={link.path || '#'}
+                  to={link.path}
                   className="block px-3 py-2.5 text-sm rounded-lg no-underline"
                   style={{ color: 'var(--color-text)' }}
                 >

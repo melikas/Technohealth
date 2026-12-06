@@ -3,6 +3,9 @@ import type { Language } from '../context/LanguageContext';
 const siteCopy = {
   en: {
     navServices: 'Services',
+    navPlatform: 'Platform',
+    platformSignIn: 'Sign in',
+    platformRequestAccess: 'Request access',
     navDocs: 'Docs',
     navAbout: 'About',
     navContact: 'Contact',
@@ -138,6 +141,9 @@ const siteCopy = {
   },
   fr: {
     navServices: 'Services',
+    navPlatform: 'Plateforme',
+    platformSignIn: 'Se connecter',
+    platformRequestAccess: 'Demander un accès',
     navDocs: 'Docs',
     navAbout: 'À propos',
     navContact: 'Contact',
